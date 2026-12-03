@@ -1,6 +1,7 @@
 import handleProjectMemberAdded from './handlers/projectMemberAdded.js'
 import handleProjectMemberDeactivated from './handlers/projectMemberDeactivated.js'
 import handleProjectMemberReactivated from './handlers/projectMemberReactivated.js'
+import handleProjectOwnerTransferred from './handlers/projectOwnerTransferred.js'
 import handleProjectArchived from './handlers/projectArchived.js'
 import handleProjectUnarchived from './handlers/projectUnarchived.js'
 import handleTaskAssigned from './handlers/taskAssigned.js'
@@ -34,6 +35,9 @@ async function handleEvent(event) {
 
     case 'project.member.reactivated':
       return handleProjectMemberReactivated(event)
+
+    case 'project.owner_transferred':
+      return handleProjectOwnerTransferred(event)
 
     case 'project.archived':
       return handleProjectArchived(event)
