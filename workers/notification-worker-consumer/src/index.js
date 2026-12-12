@@ -12,6 +12,7 @@ import handleTaskUpdated from './handlers/taskUpdated.js'
 import handleTaskCompleted from './handlers/taskCompleted.js'
 import handleTaskArchived from './handlers/taskArchived.js'
 import handleTaskUnarchived from './handlers/taskUnarchived.js'
+import handleTaskCommentMentioned from './handlers/taskCommentMentioned.js'
 import { startConsumer } from './rabbitmq.js'
 
 const AUDIT_ONLY_EVENT_TYPES = new Set([
@@ -68,6 +69,9 @@ async function handleEvent(event) {
 
     case 'task.unarchived':
       return handleTaskUnarchived(event)
+
+    case 'task.comment.mentioned':
+      return handleTaskCommentMentioned(event)
 
     default:
       console.log('[NOTIFICATION] ignored event:', event.type)
