@@ -26,6 +26,7 @@ import handleTaskArchived from './handlers/taskArchived.js'
 import handleTaskUnarchived from './handlers/taskUnarchived.js'
 import handleTaskArchivedByProject from './handlers/taskArchivedByProject.js'
 import handleTaskUnarchivedByProject from './handlers/taskUnarchivedByProject.js'
+import handleProjectOwnerTransferred from './handlers/projectOwnerTransferred.js'
 
 async function handleEvent(event) {
   switch (event.type) {
@@ -40,6 +41,9 @@ async function handleEvent(event) {
 
     case 'project.member.reactivated':
       return handleProjectMemberReactivated(event)
+
+    case 'project.owner_transferred':
+      return handleProjectOwnerTransferred(event)
 
     //(new) project.updated
     case 'project.updated':

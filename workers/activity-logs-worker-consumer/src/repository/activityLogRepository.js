@@ -55,3 +55,12 @@ export const getUserById = async (id) => {
 export const createLog = async (data) => {
   return await prisma.activityLogs.create(data);
 }
+
+// idempotent save for events that may be redelivered
+export const upsertLog = async (data) => {
+  return await prisma.activityLogs.upsert({
+    where: { eventId: data.eventId },
+    update: {},
+    create: data,
+  });
+}
