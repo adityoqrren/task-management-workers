@@ -13,6 +13,9 @@ export default async function handleTaskUpdated(event) {
   // if assignedUserId != actorId, recipient = assignedUserId
   const recipientId = payload.assignedUserId == actorId ? payload.ownerId : payload.assignedUserId
 
+  // Never notify the actor about their own action (e.g. owner is also the assignee).
+  if (!recipientId || recipientId === actorId) return;
+
   try {
     // send to db
     const notif = await prisma.notifications.create({
