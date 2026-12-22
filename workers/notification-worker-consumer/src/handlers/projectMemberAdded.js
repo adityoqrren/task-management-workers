@@ -6,6 +6,9 @@ export default async function handleProjectMemberAdded(event) {
   const { id: eventId, actorId, payload } = event;
   const { projectId, projectName, memberUserId } = payload;
 
+  // Never notify the actor about their own action.
+  if (!memberUserId || memberUserId === actorId) return;
+
   try {
     // send to db
     const notif = await prisma.notifications.create({

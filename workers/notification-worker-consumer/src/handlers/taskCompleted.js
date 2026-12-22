@@ -32,8 +32,9 @@ export default async function handleTaskCompleted(event) {
     message = `Task "${taskTitle}" in project "${projectName}" was completed by the assignee.`;
   }
 
-  // Safety check
-  if (!recipientId) {
+  // Safety check (also never notify the actor about their own action,
+  // e.g. when the owner is also the assignee of the task).
+  if (!recipientId || recipientId === actorId) {
     console.warn('[TASK_COMPLETED] No recipient resolved', {
       eventId,
       actorId,

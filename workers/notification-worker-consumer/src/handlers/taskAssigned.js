@@ -7,6 +7,9 @@ export default async function handleTaskAssigned(event) {
 
   const { id: eventId, payload, actorId } = event;
 
+  // Never notify the actor about their own action (e.g. self-assignment).
+  if (!payload.assignedUserId || payload.assignedUserId === actorId) return;
+
   try {
     // send to db
     const notif = await prisma.notifications.create({

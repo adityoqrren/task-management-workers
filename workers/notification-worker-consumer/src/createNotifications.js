@@ -12,7 +12,10 @@ export const createNotificationsForRecipients = async ({
   entityId,
   projectId,
 }) => {
-  const uniqueRecipientIds = [...new Set(recipientIds.filter(Boolean))];
+  // Never notify the actor about their own action.
+  const uniqueRecipientIds = [
+    ...new Set(recipientIds.filter((recipientId) => Boolean(recipientId) && recipientId !== actorId)),
+  ];
 
   if (uniqueRecipientIds.length === 0) {
     console.log(`[NOTIFICATION] no recipients for event ${eventId} (${type})`);
